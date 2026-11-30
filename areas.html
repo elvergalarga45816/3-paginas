@@ -1,0 +1,351 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Áreas y Perímetros</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+header {
+    background: #1e3a8a;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+nav {
+    background: #172554;
+    padding: 16px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 18px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #93c5fd;
+}
+
+.contenedor {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 15px;
+}
+
+h2 {
+    text-align: center;
+    color: #1e40af;
+    margin-bottom: 30px;
+}
+
+.figuras {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.tarjeta {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.tarjeta h3 {
+    text-align: center;
+    color: #1e40af;
+    margin-bottom: 15px;
+}
+
+.imagen {
+    height: 170px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    background: #eff6ff;
+    border-radius: 10px;
+}
+
+.imagen img {
+    max-width: 85%;
+    max-height: 150px;
+    object-fit: contain;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 12px 0 7px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    margin-top: 18px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+.resultado {
+    display: none;
+    background: #dbeafe;
+    padding: 15px;
+    margin-top: 18px;
+    border-radius: 8px;
+    line-height: 1.8;
+}
+
+footer {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+@media(max-width: 700px) {
+    .figuras {
+        grid-template-columns: 1fr;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 7px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Áreas y Perímetros</h1>
+    <p>Calculadora de figuras geométricas</p>
+</header>
+
+<nav>
+    <a href="index.html">Inicio</a>
+    <a href="areas.html">Áreas y perímetros</a>
+    <a href="calificaciones.html">Calificaciones</a>
+</nav>
+
+<div class="contenedor">
+
+<h2>Selecciona una figura geométrica</h2>
+
+<div class="figuras">
+
+<!-- CUADRADO -->
+<div class="tarjeta">
+    <h3>Cuadrado</h3>
+
+    <div class="imagen">
+        <img src="cuadrado.png" alt="Cuadrado">
+    </div>
+
+    <label>Lado:</label>
+    <input type="number" id="lado" placeholder="Ingresa el lado" min="0" step="any">
+
+    <button onclick="cuadrado()">Calcular</button>
+
+    <div class="resultado" id="rCuadrado"></div>
+</div>
+
+<!-- RECTANGULO -->
+<div class="tarjeta">
+    <h3>Rectángulo</h3>
+
+    <div class="imagen">
+        <img src="rectangulo.png" alt="Rectángulo">
+    </div>
+
+    <label>Base:</label>
+    <input type="number" id="base" placeholder="Ingresa la base" min="0" step="any">
+
+    <label>Altura:</label>
+    <input type="number" id="altura" placeholder="Ingresa la altura" min="0" step="any">
+
+    <button onclick="rectangulo()">Calcular</button>
+
+    <div class="resultado" id="rRectangulo"></div>
+</div>
+
+<!-- TRIANGULO -->
+<div class="tarjeta">
+    <h3>Triángulo</h3>
+
+    <div class="imagen">
+        <img src="triangulo.png" alt="Triángulo">
+    </div>
+
+    <label>Base:</label>
+    <input type="number" id="baseT" placeholder="Ingresa la base" min="0" step="any">
+
+    <label>Altura:</label>
+    <input type="number" id="alturaT" placeholder="Ingresa la altura" min="0" step="any">
+
+    <label>Lado 1:</label>
+    <input type="number" id="lado1" placeholder="Ingresa el lado 1" min="0" step="any">
+
+    <label>Lado 2:</label>
+    <input type="number" id="lado2" placeholder="Ingresa el lado 2" min="0" step="any">
+
+    <label>Lado 3:</label>
+    <input type="number" id="lado3" placeholder="Ingresa el lado 3" min="0" step="any">
+
+    <button onclick="triangulo()">Calcular</button>
+
+    <div class="resultado" id="rTriangulo"></div>
+</div>
+
+<!-- CIRCULO -->
+<div class="tarjeta">
+    <h3>Círculo</h3>
+
+    <div class="imagen">
+        <img src="circulo.png" alt="Círculo">
+    </div>
+
+    <label>Radio:</label>
+    <input type="number" id="radio" placeholder="Ingresa el radio" min="0" step="any">
+
+    <button onclick="circulo()">Calcular</button>
+
+    <div class="resultado" id="rCirculo"></div>
+</div>
+
+</div>
+</div>
+
+<footer>
+    <p>Portal de Matemáticas | 2026</p>
+</footer>
+
+<script>
+
+function mostrar(id, area, perimetro) {
+    let resultado = document.getElementById(id);
+
+    resultado.style.display = "block";
+
+    resultado.innerHTML = `
+        <strong>Área:</strong> ${area.toFixed(2)} unidades²
+        <br>
+        <strong>Perímetro:</strong> ${perimetro.toFixed(2)} unidades
+    `;
+}
+
+function obtener(id) {
+    let valor = document.getElementById(id).value;
+
+    if (valor.trim() === "" || !Number.isFinite(Number(valor)) || Number(valor) <= 0) {
+        return null;
+    }
+
+    return Number(valor);
+}
+
+function cuadrado() {
+    let lado = obtener("lado");
+
+    if (lado === null) {
+        alert("Ingresa un lado válido.");
+        return;
+    }
+
+    let area = lado * lado;
+    let perimetro = lado * 4;
+
+    mostrar("rCuadrado", area, perimetro);
+}
+
+function rectangulo() {
+    let base = obtener("base");
+    let altura = obtener("altura");
+
+    if (base === null || altura === null) {
+        alert("Ingresa medidas válidas.");
+        return;
+    }
+
+    let area = base * altura;
+    let perimetro = 2 * (base + altura);
+
+    mostrar("rRectangulo", area, perimetro);
+}
+
+function triangulo() {
+    let base = obtener("baseT");
+    let altura = obtener("alturaT");
+    let l1 = obtener("lado1");
+    let l2 = obtener("lado2");
+    let l3 = obtener("lado3");
+
+    if ([base, altura, l1, l2, l3].some(v => v === null)) {
+        alert("Ingresa todas las medidas del triángulo.");
+        return;
+    }
+
+    if (l1 + l2 <= l3 || l1 + l3 <= l2 || l2 + l3 <= l1) {
+        alert("Los lados no forman un triángulo válido.");
+        return;
+    }
+
+    let area = (base * altura) / 2;
+    let perimetro = l1 + l2 + l3;
+
+    mostrar("rTriangulo", area, perimetro);
+}
+
+function circulo() {
+    let radio = obtener("radio");
+
+    if (radio === null) {
+        alert("Ingresa un radio válido.");
+        return;
+    }
+
+    let area = Math.PI * radio * radio;
+    let perimetro = 2 * Math.PI * radio;
+
+    mostrar("rCirculo", area, perimetro);
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,496 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registro de Calificaciones</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+header {
+    background: #1e3a8a;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+header h1 {
+    margin-bottom: 8px;
+}
+
+nav {
+    background: #172554;
+    padding: 16px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 18px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #93c5fd;
+}
+
+.contenedor {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 15px;
+}
+
+.tarjeta {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    margin-bottom: 30px;
+}
+
+h2 {
+    color: #1e40af;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.formulario {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.campo label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+input:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+.botones {
+    display: flex;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+.btn-cancelar {
+    background: #64748b;
+}
+
+.btn-cancelar:hover {
+    background: #475569;
+}
+
+.tabla-contenedor {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+th {
+    background: #1e3a8a;
+    color: white;
+    padding: 14px;
+}
+
+td {
+    padding: 13px;
+    text-align: center;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+tr:hover {
+    background: #eff6ff;
+}
+
+.editar {
+    background: #f59e0b;
+    padding: 8px 12px;
+    margin: 3px;
+}
+
+.editar:hover {
+    background: #d97706;
+}
+
+.eliminar {
+    background: #dc2626;
+    padding: 8px 12px;
+    margin: 3px;
+}
+
+.eliminar:hover {
+    background: #b91c1c;
+}
+
+.promedio {
+    font-weight: bold;
+    color: #1e40af;
+}
+
+.vacio {
+    text-align: center;
+    padding: 25px;
+    color: #64748b;
+}
+
+footer {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+@media(max-width: 650px) {
+    .formulario {
+        grid-template-columns: 1fr;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 7px;
+    }
+
+    .tarjeta {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Registro de Calificaciones</h1>
+    <p>Control de calificaciones parciales de alumnos</p>
+</header>
+
+<nav>
+    <a href="index.html">Inicio</a>
+    <a href="areas.html">Áreas y perímetros</a>
+    <a href="calificaciones.html">Calificaciones</a>
+</nav>
+
+<div class="contenedor">
+
+    <!-- FORMULARIO -->
+    <div class="tarjeta">
+
+        <h2>Registrar alumno</h2>
+
+        <form id="formulario">
+
+            <div class="formulario">
+
+                <div class="campo">
+                    <label>Matrícula:</label>
+                    <input type="text" id="matricula" placeholder="Ej. 2026001" required>
+                </div>
+
+                <div class="campo">
+                    <label>Nombre completo:</label>
+                    <input type="text" id="nombre" placeholder="Nombre del alumno" required>
+                </div>
+
+                <div class="campo">
+                    <label>Grupo:</label>
+                    <input type="text" id="grupo" placeholder="Ej. 4A" required>
+                </div>
+
+                <div class="campo">
+                    <label>Primer parcial:</label>
+                    <input type="number" id="parcial1" min="0" max="10" step="0.1" placeholder="0 - 10" required>
+                </div>
+
+                <div class="campo">
+                    <label>Segundo parcial:</label>
+                    <input type="number" id="parcial2" min="0" max="10" step="0.1" placeholder="0 - 10" required>
+                </div>
+
+                <div class="campo">
+                    <label>Tercer parcial:</label>
+                    <input type="number" id="parcial3" min="0" max="10" step="0.1" placeholder="0 - 10" required>
+                </div>
+
+            </div>
+
+            <div class="botones">
+                <button type="submit" id="btnGuardar">Registrar alumno</button>
+                <button type="button" class="btn-cancelar" id="btnCancelar" onclick="cancelarEdicion()" style="display:none;">
+                    Cancelar
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+    <!-- TABLA -->
+    <div class="tarjeta">
+
+        <h2>Alumnos registrados</h2>
+
+        <div class="tabla-contenedor">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Matrícula</th>
+                        <th>Nombre</th>
+                        <th>Grupo</th>
+                        <th>Parcial 1</th>
+                        <th>Parcial 2</th>
+                        <th>Parcial 3</th>
+                        <th>Promedio</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tablaAlumnos"></tbody>
+
+            </table>
+
+            <div id="mensajeVacio" class="vacio">
+                No hay alumnos registrados todavía.
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>Portal de Matemáticas | 2026</p>
+</footer>
+
+<script>
+
+let alumnos = JSON.parse(localStorage.getItem("alumnos")) || [];
+let indiceEdicion = null;
+
+const formulario = document.getElementById("formulario");
+
+function guardarDatos() {
+    localStorage.setItem("alumnos", JSON.stringify(alumnos));
+}
+
+function mostrarAlumnos() {
+
+    let tabla = document.getElementById("tablaAlumnos");
+    let mensaje = document.getElementById("mensajeVacio");
+
+    tabla.innerHTML = "";
+
+    mensaje.style.display = alumnos.length === 0 ? "block" : "none";
+
+    alumnos.forEach((alumno, indice) => {
+
+        let fila = document.createElement("tr");
+
+        let datos = [
+            alumno.matricula,
+            alumno.nombre,
+            alumno.grupo,
+            alumno.parcial1,
+            alumno.parcial2,
+            alumno.parcial3
+        ];
+
+        datos.forEach(dato => {
+            let celda = document.createElement("td");
+            celda.textContent = dato;
+            fila.appendChild(celda);
+        });
+
+        let promedio = (
+            Number(alumno.parcial1) +
+            Number(alumno.parcial2) +
+            Number(alumno.parcial3)
+        ) / 3;
+
+        let celdaPromedio = document.createElement("td");
+        celdaPromedio.className = "promedio";
+        celdaPromedio.textContent = promedio.toFixed(2);
+        fila.appendChild(celdaPromedio);
+
+        let acciones = document.createElement("td");
+
+        let botonEditar = document.createElement("button");
+        botonEditar.textContent = "Editar";
+        botonEditar.className = "editar";
+        botonEditar.onclick = () => editarAlumno(indice);
+
+        let botonEliminar = document.createElement("button");
+        botonEliminar.textContent = "Eliminar";
+        botonEliminar.className = "eliminar";
+        botonEliminar.onclick = () => eliminarAlumno(indice);
+
+        acciones.appendChild(botonEditar);
+        acciones.appendChild(botonEliminar);
+
+        fila.appendChild(acciones);
+
+        tabla.appendChild(fila);
+
+    });
+}
+
+formulario.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let matricula = document.getElementById("matricula").value.trim();
+    let nombre = document.getElementById("nombre").value.trim();
+    let grupo = document.getElementById("grupo").value.trim();
+
+    let parcial1 = Number(document.getElementById("parcial1").value);
+    let parcial2 = Number(document.getElementById("parcial2").value);
+    let parcial3 = Number(document.getElementById("parcial3").value);
+
+    if (
+        matricula === "" ||
+        nombre === "" ||
+        grupo === "" ||
+        [parcial1, parcial2, parcial3].some(n => !Number.isFinite(n) || n < 0 || n > 10)
+    ) {
+        alert("Completa todos los campos y verifica que las calificaciones estén entre 0 y 10.");
+        return;
+    }
+
+    let existe = alumnos.some((alumno, indice) =>
+        alumno.matricula.toLowerCase() === matricula.toLowerCase() &&
+        indice !== indiceEdicion
+    );
+
+    if (existe) {
+        alert("Esta matrícula ya está registrada.");
+        return;
+    }
+
+    let alumno = {
+        matricula,
+        nombre,
+        grupo,
+        parcial1,
+        parcial2,
+        parcial3
+    };
+
+    if (indiceEdicion === null) {
+
+        alumnos.push(alumno);
+        alert("Alumno registrado correctamente.");
+
+    } else {
+
+        alumnos[indiceEdicion] = alumno;
+        alert("Datos del alumno actualizados.");
+
+    }
+
+    guardarDatos();
+    mostrarAlumnos();
+    formulario.reset();
+    cancelarEdicion();
+
+});
+
+function editarAlumno(indice) {
+
+    let alumno = alumnos[indice];
+
+    document.getElementById("matricula").value = alumno.matricula;
+    document.getElementById("nombre").value = alumno.nombre;
+    document.getElementById("grupo").value = alumno.grupo;
+    document.getElementById("parcial1").value = alumno.parcial1;
+    document.getElementById("parcial2").value = alumno.parcial2;
+    document.getElementById("parcial3").value = alumno.parcial3;
+
+    indiceEdicion = indice;
+
+    document.getElementById("btnGuardar").textContent = "Guardar cambios";
+    document.getElementById("btnCancelar").style.display = "inline-block";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+function eliminarAlumno(indice) {
+
+    if (confirm("¿Estás seguro de eliminar este alumno?")) {
+
+        alumnos.splice(indice, 1);
+
+        guardarDatos();
+        mostrarAlumnos();
+
+        cancelarEdicion();
+
+    }
+}
+
+function cancelarEdicion() {
+
+    indiceEdicion = null;
+
+    formulario.reset();
+
+    document.getElementById("btnGuardar").textContent = "Registrar alumno";
+    document.getElementById("btnCancelar").style.display = "none";
+
+}
+
+mostrarAlumnos();
+
+</script>
+
+</body>
+</html>

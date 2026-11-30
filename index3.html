@@ -1,0 +1,307 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matemáticas | Inicio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: #1e3a8a;
+            color: white;
+            padding: 22px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin-bottom: 8px;
+        }
+
+        nav {
+            background: #172554;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 18px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #93c5fd;
+        }
+
+        .contenedor {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .tarjeta {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            color: #1e40af;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .descripcion {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #64748b;
+        }
+
+        .formula {
+            background: #dbeafe;
+            padding: 18px;
+            text-align: center;
+            border-radius: 10px;
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .campos {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+
+        .campo {
+            flex: 1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 17px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #2563eb;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .resultado {
+            margin-top: 25px;
+            padding: 20px;
+            background: #eff6ff;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .resultado h3 {
+            color: #1e40af;
+            margin-bottom: 15px;
+        }
+
+        .resultado p {
+            margin: 10px 0;
+            line-height: 1.5;
+        }
+
+        footer {
+            background: #172554;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+
+        @media(max-width: 600px) {
+            .campos {
+                flex-direction: column;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 8px;
+            }
+
+            .tarjeta {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Portal de Matemáticas</h1>
+        <p>Aprende, calcula y practica</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="areas.html">Áreas y perímetros</a>
+        <a href="calificaciones.html">Calificaciones</a>
+    </nav>
+
+    <div class="contenedor">
+
+        <div class="tarjeta">
+
+            <h2>Solución de ecuaciones cuadráticas</h2>
+
+            <p class="descripcion">
+                Ingresa los coeficientes de tu ecuación para obtener sus soluciones.
+            </p>
+
+            <div class="formula">
+                ax² + bx + c = 0
+            </div>
+
+            <div class="campos">
+
+                <div class="campo">
+                    <label for="a">Coeficiente A</label>
+                    <input type="number" id="a" placeholder="Ej. 1" step="any">
+                </div>
+
+                <div class="campo">
+                    <label for="b">Coeficiente B</label>
+                    <input type="number" id="b" placeholder="Ej. -5" step="any">
+                </div>
+
+                <div class="campo">
+                    <label for="c">Coeficiente C</label>
+                    <input type="number" id="c" placeholder="Ej. 6" step="any">
+                </div>
+
+            </div>
+
+            <button onclick="resolver()">Resolver ecuación</button>
+
+            <div class="resultado" id="resultado">
+                <h3>Resultado</h3>
+                <div id="contenido"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer>
+        <p>Portal de Matemáticas | 2026</p>
+    </footer>
+
+    <script>
+        function resolver() {
+
+            let a = parseFloat(document.getElementById("a").value);
+            let b = parseFloat(document.getElementById("b").value);
+            let c = parseFloat(document.getElementById("c").value);
+
+            let resultado = document.getElementById("resultado");
+            let contenido = document.getElementById("contenido");
+
+            resultado.style.display = "block";
+
+            if (
+                document.getElementById("a").value === "" ||
+                document.getElementById("b").value === "" ||
+                document.getElementById("c").value === ""
+            ) {
+                contenido.innerHTML = "<p>Por favor, completa todos los coeficientes.</p>";
+                return;
+            }
+
+            if (a === 0) {
+                contenido.innerHTML = "<p>El coeficiente A debe ser diferente de cero para que sea una ecuación cuadrática.</p>";
+                return;
+            }
+
+            let discriminante = b * b - 4 * a * c;
+
+            let x1, x2;
+
+            let texto = `
+                <p><strong>Ecuación:</strong> ${a}x² + (${b})x + (${c}) = 0</p>
+                <p><strong>Discriminante:</strong> ${discriminante}</p>
+            `;
+
+            if (discriminante > 0) {
+
+                x1 = (-b + Math.sqrt(discriminante)) / (2 * a);
+                x2 = (-b - Math.sqrt(discriminante)) / (2 * a);
+
+                texto += `
+                    <p><strong>Tipo:</strong> Dos soluciones reales diferentes.</p>
+                    <p><strong>X1:</strong> ${x1.toFixed(4)}</p>
+                    <p><strong>X2:</strong> ${x2.toFixed(4)}</p>
+                `;
+
+            } else if (discriminante === 0) {
+
+                x1 = -b / (2 * a);
+
+                texto += `
+                    <p><strong>Tipo:</strong> Una solución real doble.</p>
+                    <p><strong>X1 = X2:</strong> ${x1.toFixed(4)}</p>
+                `;
+
+            } else {
+
+                let parteReal = -b / (2 * a);
+                let parteImaginaria = Math.sqrt(-discriminante) / Math.abs(2 * a);
+
+                texto += `
+                    <p><strong>Tipo:</strong> Dos soluciones complejas.</p>
+                    <p><strong>X1:</strong> ${parteReal.toFixed(4)} + ${parteImaginaria.toFixed(4)}i</p>
+                    <p><strong>X2:</strong> ${parteReal.toFixed(4)} - ${parteImaginaria.toFixed(4)}i</p>
+                `;
+            }
+
+            contenido.innerHTML = texto;
+        }
+    </script>
+
+</body>
+</html>
